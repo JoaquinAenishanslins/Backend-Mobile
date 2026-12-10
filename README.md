@@ -244,4 +244,5 @@ Para que la aplicación móvil se comunique con este backend:
 
 ## 👥 Equipo de Trabajo
 - **Backend & DevOps:** Joaquín Aenishanslins (`@aenismerino`)
+- **Integrantes:** Tomás Mora, Florencia
 - **Desarrollo Móvil Android:** Equipo DSY1105 - Duoc UC
