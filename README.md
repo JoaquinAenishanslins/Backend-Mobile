@@ -39,7 +39,7 @@ Backend-Mobile/
 │   │   ├── Service/HashService.java
 │   │   ├── Service/JwtService.java
 │   │   ├── Service/UserService.java
-│   │   ├── Controller/AuthController.java
+│   │   ├── Controller/UserController.java
 │   │   └── AuthServiceApplication.java
 │   └── pom.xml
 │
@@ -72,7 +72,7 @@ Backend-Mobile/
 - **Framework:** Spring Boot 4.x
   - Spring Web (RESTful API controllers)
   - Spring Data JPA & Hibernate
-  - Spring Cloud Gateway (Ruteo reactivo unificado)
+  - Spring Cloud Gateway (Ruteo unificado, MVC/servlet)
   - Lombok (Generación automática de constructores, getters y setters)
   - JJWT 0.12.5 (Generación y validación de tokens JWT)
 - **Base de Datos:** MySQL 8.0
@@ -116,6 +116,8 @@ detener_servicios.bat
 
 > 💡 **Nota para el equipo de Frontend:** La app móvil **solo debe comunicarse con el puerto `8080`**. El Gateway se encarga de dirigir cada petición al microservicio correspondiente.
 
+> 📘 Contrato detallado con roles, permisos, recuperación de contraseña y ejemplos: **ver [`CONTRATO_API.md`](./CONTRATO_API.md)**.
+
 ### 1. Autenticación y Usuarios (`auth-service`)
 
 #### Registro de Usuario
@@ -125,10 +127,12 @@ detener_servicios.bat
 ```json
 {
   "email": "estudiante@duocuc.cl",
-  "password": "miPasswordSeguro123"
+  "password": "miPasswordSeguro123",
+  "role": "VOLUNTARIO"
 }
 ```
-- **Respuesta:**
+- **`role`:** `EMPRESA`, `DONANTE` o `VOLUNTARIO` (el rol `ADMIN` **no** se registra por API; viene de la semilla automática).
+- **Respuesta** (siempre HTTP 200; revisar el `message`):
 ```json
 {
   "message": "Usuario registrado exitosamente!"
@@ -165,6 +169,8 @@ detener_servicios.bat
 | **PUT** | `http://localhost:8080/api/solicitudes/{id}` | Actualizar datos/estado | Sí |
 | **DELETE**| `http://localhost:8080/api/solicitudes/{id}` | Eliminar una solicitud | No |
 
+> 🔎 Un usuario **EMPRESA** solo puede listar y consultar **sus propias** solicitudes (filtradas por su email de login). **ADMIN** ve todas. Al crear como EMPRESA, el `emailContacto` se toma del token.
+
 #### Ejemplo Payload `POST /api/solicitudes`:
 ```json
 {
@@ -194,14 +200,16 @@ detener_servicios.bat
 #### Ejemplo Payload `POST /api/productos`:
 ```json
 {
-  "nombre": "Pulsera Trenzada Inclusiva",
-  "descripcion": "Elaborada artesanalmente por jóvenes en los talleres sensoriales de CORPALIV",
-  "precio": 3500.0,
-  "stock": 30,
-  "categoria": "ARTESANIA",
+  "nombreProducto": "Pulsera Trenzada Inclusiva",
+  "descripcionProducto": "Elaborada artesanalmente por jóvenes en los talleres sensoriales de CORPALIV",
+  "precioProducto": 3500.0,
+  "stockProducto": 30,
+  "categoriaProducto": "ARTESANIA",
   "activo": true
 }
 ```
+
+> ⚠️ Los nombres de los campos deben ser **exactos** (`nombreProducto`, `precioProducto`, etc.). Si se envían como `nombre`/`precio`/`stock`, la petición falla.
 
 ---
 

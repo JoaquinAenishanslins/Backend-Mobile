@@ -20,11 +20,18 @@ public class AlianzaService {
         return alianzaRepository.findAll();
     }
 
+    public List<AlianzaModel> getSolicitudesByEmail(String email) {
+        return alianzaRepository.findByEmailContactoIgnoreCase(email);
+    }
+
     public Optional<AlianzaModel> getSolicitudById(Long id) {
         return alianzaRepository.findById(id);
     }
 
     public AlianzaModel guardar(AlianzaModel solicitud) {
+        if (solicitud.getEstado() == null || solicitud.getEstado().isBlank()) {
+            solicitud.setEstado("PENDIENTE");
+        }
         return alianzaRepository.save(solicitud);
     }
 

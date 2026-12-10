@@ -2,6 +2,7 @@ package cl.duoc.corpaliv.auth.Model;
 
 import jakarta.persistence.*;
 import lombok.*;
+import java.time.LocalDateTime;
 
 @Entity
 @Table(name = "users")
@@ -20,7 +21,14 @@ public class UserModel {
     @Column(nullable = false)
     private String password;
 
+    @Enumerated(EnumType.STRING)
     @Column(nullable = false)
-    private String role;
+    private Role role;
+
+    @Column
+    private String resetCode;
+
+    @Column
+    private LocalDateTime resetCodeExpiration;
 
 }
