@@ -1,5 +1,7 @@
 services:
   mysql-db:
+    ports:
+      - "3306:3306"
     image: mysql:8.0
     container_name: corpaliv-mysql
     restart: always

@@ -30,8 +30,8 @@ Este documento es la **fuente de verdad** de la API para la app móvil. Reemplaz
 |---|---|---|
 | **ADMIN** | Personal de Corpaliv | Todo (catálogo + solicitudes) |
 | **EMPRESA** | Empresa que contacta a Corpaliv | Crear/ver solicitudes de alianza; ver catálogo |
-| **DONANTE** | Persona que quiere donar | Ver catálogo |
-| **VOLUNTARIO** | Persona que quiere ser voluntario | Ver catálogo |
+| **DONANTE** | Persona que quiere donar | Ver catálogo + enviar/ver postulaciones de donación |
+| **VOLUNTARIO** | Persona que quiere ser voluntario | Ver catálogo + enviar/ver postulaciones de voluntariado |
 
 > El rol **ADMIN** no se puede registrar por API: viene de una semilla automática (ver más abajo).
 
@@ -51,10 +51,15 @@ Este documento es la **fuente de verdad** de la API para la app móvil. Reemplaz
 | `/api/solicitudes` | GET / POST | **ADMIN / EMPRESA** |
 | `/api/solicitudes/{id}` | GET | **ADMIN / EMPRESA** |
 | `/api/solicitudes/{id}` | PUT / DELETE | **ADMIN** |
+| `/api/postulaciones` | GET / POST | **VOLUNTARIO / DONANTE / ADMIN** |
+| `/api/postulaciones/{id}` | GET | **VOLUNTARIO / DONANTE** (solo la suya; si no → 404) / **ADMIN** (todas) |
+| `/api/postulaciones/{id}` | PUT | **ADMIN** |
 
 > Público = sin `Authorization`. Autenticado = requiere `Bearer <TOKEN>` válido y no vencido. Si el rol no corresponde → **403**.
 >
 > 🔎 **Aislamiento por empresa:** un usuario **EMPRESA** solo ve **sus propias** solicitudes (las que tienen su email como `emailContacto`). Al crear una, el backend **fuerza** `emailContacto` al email de su token. **ADMIN** ve todas.
+>
+> 🔎 **Aislamiento por postulante:** un **VOLUNTARIO/DONANTE** solo ve sus propias postulaciones. El backend **fuerza** `emailContacto` y `tipo` desde el JWT (aunque el cliente envíe otros valores). **ADMIN** ve todas. **EMPRESA** no puede usar este endpoint → 403.
 
 ## Códigos de respuesta
 
@@ -202,7 +207,37 @@ Body `POST` (nombres exactos):
 
 ---
 
-## 3. Catálogo de productos (`catalogo-service`)
+## 3. Postulaciones de voluntariado / donación (`alianza-service`)
+
+| Método | Ruta | Acceso | Body |
+|---|---|---|---|
+| GET | `/api/postulaciones` | ADMIN (todas) / VOLUNTARIO y DONANTE (solo las suyas) | — |
+| GET | `/api/postulaciones/{id}` | ADMIN / VOLUNTARIO o DONANTE (solo si es suya; si no → 404) | — |
+| POST | `/api/postulaciones` | VOLUNTARIO / DONANTE / ADMIN | sí |
+| PUT | `/api/postulaciones/{id}` | **ADMIN** | `{"estado":"APROBADA"}` |
+
+Body `POST` (nombres exactos):
+
+```json
+{
+  "nombre": "Juan Pérez",
+  "emailContacto": "voluntario@x.cl",
+  "telefono": "+56912345678",
+  "cantidad": 1,
+  "fechaDisponible": "2026-12-20",
+  "requiereOrientacion": true,
+  "aceptaTerminos": true,
+  "tipo": "VOLUNTARIO"
+}
+```
+
+- `emailContacto` y `tipo` **se ignoran del body**: se toman del JWT (`sub` y `role`).
+- El `estado` parte como `"PENDIENTE"` por defecto.
+- Respuesta `201` con el objeto creado (incluye `id`).
+- `PUT /api/postulaciones/{id}` cambia **solo** el `estado`; admite `PENDIENTE`, `APROBADA` o `RECHAZADA` (sin distinción de mayúsculas). Otros valores → `400`. Solo **ADMIN**.
+- Esta es la ruta que debe usar la app para el formulario de **VOLUNTARIO/DONANTE**. El formulario de **EMPRESA** sigue usando `/api/solicitudes`.
+
+## 4. Catálogo de productos (`catalogo-service`)
 
 | Método | Ruta | Acceso |
 |---|---|---|
@@ -249,6 +284,14 @@ curl -s http://localhost:8080/auth/me -H "Authorization: Bearer <TOKEN>"
 
 # Catálogo público (sin token)
 curl -s http://localhost:8080/api/productos
+
+# Postulación como VOLUNTARIO (token de un usuario VOLUNTARIO)
+curl -s -X POST http://localhost:8080/api/postulaciones \
+  -H "Authorization: Bearer <TOKEN_VOLUNTARIO>" \
+  -H "Content-Type: application/json" \
+  -d '{"nombre":"Juan Pérez","emailContacto":"ignorado@x.cl","telefono":"912345678",
+       "cantidad":1,"fechaDisponible":"2026-12-20","requiereOrientacion":true,
+       "aceptaTerminos":true,"tipo":"ADMIN"}'
 ```
 
 ## Notas para la app

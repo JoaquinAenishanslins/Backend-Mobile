@@ -17,6 +17,10 @@ spring:
               uri: http://alianza-service:8081
               predicates:
                 - Path=/api/solicitudes/**
+            - id: postulaciones-service
+              uri: http://alianza-service:8081
+              predicates:
+                - Path=/api/postulaciones/**
             - id: catalogo-service
               uri: http://catalogo-service:8082
               predicates:

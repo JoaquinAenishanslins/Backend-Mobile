@@ -80,6 +80,19 @@ public class JwtAuthFilter extends OncePerRequestFilter {
             return "ADMIN".equals(role) || "EMPRESA".equals(role);
             
         }
+
+        // Postulaciones de comunidad: VOLUNTARIO y DONANTE pueden enviar y ver
+        // solo las suyas; ADMIN puede ver todas y cambiar el estado.
+        // EMPRESA usa /api/solicitudes.
+        if (path.startsWith("/api/postulaciones")) {
+            if ("PUT".equalsIgnoreCase(method) || "DELETE".equalsIgnoreCase(method)) {
+                return "ADMIN".equals(role);
+            }
+            return "ADMIN".equals(role)
+                    || "VOLUNTARIO".equals(role)
+                    || "DONANTE".equals(role);
+        }
+
         return true;
     }
 
