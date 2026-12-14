@@ -5,7 +5,7 @@
 
 ---
 
-## 📌 Descripción del Proyecto
+## Descripción del Proyecto
 Este repositorio contiene el ecosistema completo de **microservicios Backend** desarrollado en **Java Spring Boot**, diseñado para dar soporte a la aplicación móvil Android de **CORPALIV** (Corporación de Padres y Amigos por la Limitación Visual).
 
 La arquitectura desacoplada implementa:
@@ -16,7 +16,7 @@ La arquitectura desacoplada implementa:
 
 ---
 
-## 🏗️ Arquitectura del Sistema
+## Arquitectura del Sistema
 
 ```
 Backend-Mobile/
@@ -66,7 +66,7 @@ Backend-Mobile/
 
 ---
 
-## 🛠️ Tecnologías Utilizadas
+## Tecnologías Utilizadas
 
 - **Lenguaje:** Java 21 (OpenJDK LTS)
 - **Framework:** Spring Boot 4.x
@@ -80,7 +80,7 @@ Backend-Mobile/
 
 ---
 
-## 🚀 Puesta en Marcha Rápida
+## Puesta en Marcha Rápida
 
 ### Prerrequisitos
 - Tener instalado y corriendo **Docker** / **Docker Desktop**.
@@ -112,11 +112,11 @@ detener_servicios.bat
 
 ---
 
-## 📡 Catálogo Completo de Endpoints (Vía API Gateway :8080)
+## Catálogo Completo de Endpoints (Vía API Gateway :8080)
 
-> 💡 **Nota para el equipo de Frontend:** La app móvil **solo debe comunicarse con el puerto `8080`**. El Gateway se encarga de dirigir cada petición al microservicio correspondiente.
+> **Nota para el equipo de Frontend:** La app móvil **solo debe comunicarse con el puerto `8080`**. El Gateway se encarga de dirigir cada petición al microservicio correspondiente.
 
-> 📘 Contrato detallado con roles, permisos, recuperación de contraseña y ejemplos: **ver [`CONTRATO_API.md`](./CONTRATO_API.md)**.
+> Contrato detallado con roles, permisos, recuperación de contraseña y ejemplos: **ver [`CONTRATO_API.md`](./CONTRATO_API.md)**.
 
 ### 1. Autenticación y Usuarios (`auth-service`)
 
@@ -213,7 +213,7 @@ detener_servicios.bat
 
 ---
 
-## 📱 Guía de Integración con Android (Retrofit)
+## Guía de Integración con Android (Retrofit)
 
 Para que la aplicación móvil se comunique con este backend:
 
@@ -242,7 +242,7 @@ Para que la aplicación móvil se comunique con este backend:
 
 ---
 
-## 👥 Equipo de Trabajo
+## Equipo de Trabajo
 - **Backend & DevOps:** Joaquín Aenishanslins (`@aenismerino`)
 - **Integrantes:** Tomás Mora, Florencia
 - **Desarrollo Móvil Android:** Equipo DSY1105 - Duoc UC
