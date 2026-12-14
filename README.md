@@ -209,7 +209,7 @@ detener_servicios.bat
 }
 ```
 
-> ⚠️ Los nombres de los campos deben ser **exactos** (`nombreProducto`, `precioProducto`, etc.). Si se envían como `nombre`/`precio`/`stock`, la petición falla.
+> Los nombres de los campos deben ser **exactos** (`nombreProducto`, `precioProducto`, etc.). Si se envían como `nombre`/`precio`/`stock`, la petición falla.
 
 ---
 
